@@ -1,0 +1,54 @@
+{
+  "sellingPoints": [
+    {
+      "id": "SP1",
+      "pointZh": "橡胶鞋底，采用注塑工艺",
+      "pointRu": "Литая резиновая подошва",
+      "evidence": "attributes：鞋底材质=橡胶，鞋底工艺=注塑鞋",
+      "confidence": "high"
+    },
+    {
+      "id": "SP2",
+      "pointZh": "棉质内里，纺织品鞋垫",
+      "pointRu": "Хлопковая подкладка и текстильная стелька",
+      "evidence": "attributes：内里材质=棉质，鞋垫材质=纺织品类",
+      "confidence": "high"
+    },
+    {
+      "id": "SP3",
+      "pointZh": "低筒款式，前系带",
+      "pointRu": "Низкая модель со шнуровкой спереди",
+      "evidence": "attributes：筒高=低筒，穿着方式=前系带",
+      "confidence": "high"
+    },
+    {
+      "id": "SP4",
+      "pointZh": "圆头设计，带车缝线",
+      "pointRu": "Закруглённый носок и строчка",
+      "evidence": "attributes：鞋头形状=圆头，流行元素=车缝线",
+      "confidence": "high"
+    },
+    {
+      "id": "SP5",
+      "pointZh": "纯色款，提供白色、灰色、黑色",
+      "pointRu": "Однотонная модель в белом, сером и чёрном цветах",
+      "evidence": "attributes：图案=纯色，颜色=730皮革-白色,730皮革-灰色,730皮革-黑色",
+      "confidence": "high"
+    }
+  ],
+  "targetAudience": "青年男性（18-40周岁）",
+  "useScenarios": ["休闲穿着"],
+  "cautions": [
+    "本体尺寸未提供，尺寸图不得标注数值",
+    "本体高度、直径、长度、宽度均为 UNKNOWN。尺寸图仅标注「Размеры уточняются」。",
+    "标题写有“皮面”，鞋面材质字段为“棉布”，皮质特征字段为“羊反绒面革”。鞋面材质以“棉布”字段为准，勿宣称皮革鞋面。",
+    "标题写有“春秋新款”，适合季节字段为“夏季”，上市时间字段为“2025夏季”。季节信息以对应属性字段为准。"
+  ],
+  "missingFacts": [
+    "productSize",
+    "dimensions.height",
+    "dimensions.diameter",
+    "dimensions.length",
+    "dimensions.width"
+  ]
+}

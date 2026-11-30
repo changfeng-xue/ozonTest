@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸥赞智能体 · 1688 商品理解与 Ozon 俄语电商套图 Agent</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============ 登录页 ============ -->
+<div id="login-page" class="page active">
+    <div class="login-box">
+        <h1>鸥赞智能体 · 实操测试平台</h1>
+        <p class="subtitle">1688 商品理解与 Ozon 俄语电商套图 Agent（TECH-001）</p>
+        <form id="login-form">
+            <div class="form-row">
+                <label>账号</label>
+                <input type="text" id="username" value="admin">
+            </div>
+            <div class="form-row">
+                <label>密码</label>
+                <input type="password" id="password" value="admin123">
+            </div>
+            <button type="submit" class="btn-primary">登 录</button>
+        </form>
+        <p class="hint">（账号/密码已默认填写，直接点击「登录」进入）</p>
+    </div>
+</div>
+
+<!-- ============ 主流程 ============ -->
+<div id="main-page" class="page">
+    <div id="config-bar" class="config-bar" style="display:none"></div>
+    <div class="toolbar">
+        <button class="btn-secondary btn-small" id="btn-restart">重新开始</button>
+        <span class="hint" id="restart-hint">清空本次采集、理解、规划、文案与成图，回到第 1 步</span>
+    </div>
+    <div class="steps-bar" id="steps-bar"></div>
+
+    <div class="content">
+
+        <!-- 步骤1：商品链接 -->
+        <div class="step" id="step-url">
+            <h2>商品链接输入</h2>
+            <p class="hint">输入框内已默认填入本项目选定的演示商品（350ml 真空保温杯）。若要改用其他商品，直接在框中覆盖为新的 1688 商品链接即可；若该商品在 1688 抓取受限，可在下一步用「导入插件 JSON」传入官方插件导出的数据。</p>
+            <div class="form-row full">
+                <input type="text" id="product-url" placeholder="请输入 1688 商品链接">
+            </div>
+            <p class="hint">选品说明：该商品事实清晰（容量/材质/结构/定制均可核实），且本体尺寸页面未提供，可完整演示「尺寸缺失不编造」的合规处理。</p>
+            <div class="btn-row">
+                <button class="btn-next" id="btn-url-next" data-next="step-collect">下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤2：商品采集 -->
+        <div class="step" id="step-collect">
+            <h2>商品采集</h2>
+            <p class="hint">支持三种来源：内置示例数据、官方插件导出的 JSON、以及自动抓取尝试。自动抓取遇到 1688 反爬会直接报错并提示改用插件 JSON，不会把其他商品替换成示例数据。</p>
+            <div class="btn-row">
+                <button class="btn-secondary" id="btn-collect-sample">使用内置示例数据</button>
+                <button class="btn-secondary" id="btn-collect-auto">自动抓取（尝试）</button>
+                <button class="btn-secondary" id="btn-collect-import">导入插件 JSON</button>
+            </div>
+            <div id="collect-alert" class="alert-warn" style="display:none"></div>
+            <div id="collect-badges" class="badge-row"></div>
+            <textarea id="collect-result" class="result-area" readonly placeholder="采集结果将显示在这里…"></textarea>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-url">上一步</button>
+                <button class="btn-next" id="btn-collect-next" data-next="step-understand" disabled>下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤3：商品理解 -->
+        <div class="step" id="step-understand">
+            <h2>商品理解</h2>
+            <p class="hint">核心底线：参数与卖点必须来自采集数据；无法确认的信息标记为待确认，不得编造。</p>
+            <div class="btn-row">
+                <button class="btn-primary" id="btn-understand">执行商品理解</button>
+                <span class="badge badge-info" id="understand-engine" style="display:none"></span>
+            </div>
+            <div id="facts-card" class="facts-grid"></div>
+            <textarea id="understand-result" class="result-area" readonly placeholder="理解结果将显示在这里…"></textarea>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-collect">上一步</button>
+                <button class="btn-next" id="btn-understand-next" data-next="step-reference" disabled>下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤4：参考分析 -->
+        <div class="step" id="step-reference">
+            <h2>Ozon 参考套图分析</h2>
+            <p class="hint">需实际打开参考链接逐张查看，提炼构图/配色/文案层级/尺寸标注并说明借鉴方式。</p>
+            <textarea id="reference-content" class="result-area" placeholder="参考分析内容…"></textarea>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-understand">上一步</button>
+                <button class="btn-next" id="btn-reference-next" data-next="step-plan">下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤5：套图规划 -->
+        <div class="step" id="step-plan">
+            <h2>俄语电商套图规划</h2>
+            <p class="hint">6 张一套：主图 / 细节图 / 卖点图 / 功能图 / 尺寸图 / 场景图，每张有明确表达目标。</p>
+            <div class="btn-row">
+                <button class="btn-primary" id="btn-plan-ai">AI 生成规划</button>
+                <button class="btn-secondary" id="btn-plan-template">使用模板规划</button>
+                <span class="badge badge-info" id="plan-engine" style="display:none"></span>
+            </div>
+            <div id="plan-cards" class="plan-cards"></div>
+            <textarea id="plan-content" class="result-area" placeholder="套图规划内容…"></textarea>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-reference">上一步</button>
+                <button class="btn-next" id="btn-plan-next" data-next="step-generate">下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤6：俄语文案与生图 -->
+        <div class="step" id="step-generate">
+            <h2>俄语文案与套图生成</h2>
+            <p class="hint">先确认俄语文案，再调用 NervGate 生图接口生成整套图片。可先勾选 dryRun 免费预览 prompt。</p>
+            <div class="btn-row">
+                <button class="btn-secondary" id="btn-copy-ai">AI 生成俄语文案</button>
+                <span class="badge badge-info" id="copy-engine" style="display:none"></span>
+            </div>
+            <textarea id="copy-content" class="result-area" placeholder="俄语文案…"></textarea>
+
+            <div class="gen-config">
+                <label><input type="checkbox" id="dryrun-toggle"> 仅生成 Prompt，不调用 API（dryRun，零费用）</label>
+                <span id="cost-estimate" class="cost"></span>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" id="btn-generate">开始生成整套套图</button>
+                <button class="btn-secondary" id="btn-resume" style="display:none">继续查询未取回结果</button>
+            </div>
+            <div id="progress-wrap" style="display:none">
+                <div class="progress"><div class="progress-inner" id="progress-inner"></div></div>
+                <p class="hint" id="progress-text"></p>
+            </div>
+            <div id="generate-errors"></div>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-plan">上一步</button>
+                <button class="btn-next" id="btn-generate-next" data-next="step-result" disabled>下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤7：成图结果 -->
+        <div class="step" id="step-result">
+            <h2>最终俄语套图</h2>
+            <p class="hint">以下为链路实际运行生成的完整套图（outputs/ 目录）。</p>
+            <div id="result-grid" class="result-grid"></div>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-generate">上一步</button>
+                <button class="btn-next" id="btn-result-next" data-next="step-check">下一步</button>
+            </div>
+        </div>
+
+        <!-- 步骤8：自检与对比 -->
+        <div class="step" id="step-check">
+            <h2>自检与 Ozon 参考对比</h2>
+            <p class="hint">记录问题、修正措施、与参考套图对比及未解决的局限。</p>
+            <div class="btn-row">
+                <button class="btn-secondary" id="btn-check-auto">自动生成自检记录</button>
+            </div>
+            <textarea id="check-content" class="result-area" placeholder="自检记录…"></textarea>
+            <div class="btn-row">
+                <button class="btn-prev" data-prev="step-result">上一步</button>
+                <button class="btn-primary" id="btn-finish">完成</button>
+            </div>
+        </div>
+
+        <!-- 调用日志 -->
+        <div class="log-panel">
+            <div class="log-header" id="log-toggle">调用日志（点击展开）</div>
+            <div id="log-body" style="display:none">
+                <table class="log-table">
+                    <thead><tr><th>时间</th><th>环节</th><th>动作</th><th>状态</th><th>耗时</th><th>详情</th></tr></thead>
+                    <tbody id="log-rows"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="/js/jquery-3.7.1.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

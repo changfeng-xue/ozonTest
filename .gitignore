@@ -1,0 +1,19 @@
+# 环境配置（含真实 Key，严禁提交）
+.env
+
+# 构建产物
+target/
+outputs/
+# 运行日志（含原始商品 JSON 与 prompt，不提交）
+logs/
+*.class
+
+# 本地调试残留
+.c.txt
+.cat.json
+.verify-import.json
+
+# IDE
+.idea/
+*.iml
+.vscode/

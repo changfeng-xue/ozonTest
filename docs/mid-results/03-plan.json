@@ -1,0 +1,121 @@
+{
+  "globalStyle": "Clean Ozon product photography with neutral backgrounds, soft even lighting, consistent Russian typography, and reference-matched product details.",
+  "productSize": "UNKNOWN",
+  "dimensions": {
+    "height": "UNKNOWN",
+    "diameter": "UNKNOWN",
+    "length": "UNKNOWN",
+    "width": "UNKNOWN"
+  },
+  "missingFacts": [
+    "productSize",
+    "dimensions.height",
+    "dimensions.diameter",
+    "dimensions.length",
+    "dimensions.width"
+  ],
+  "cautions": [
+    "标题写春秋款，适合季节和上市季节属性均为夏季。场景图采用夏季日常穿着。",
+    "标题写皮面，鞋面材质属性为棉布，皮质特征属性另列羊反绒面革。套图不标注鞋面材质，鞋面外观以实拍参考图为准。"
+  ],
+  "shots": [
+    {
+      "shotId": "01",
+      "type": "main",
+      "goalZh": "完整展示男士休闲鞋，并呈现白色、灰色、黑色三个纯色款。",
+      "ruHeadline": "Мужские повседневные кроссовки",
+      "ruSubline": "Однотонные модели в белом, сером и чёрном цветах",
+      "visualDirection": "Center one complete reference-matched pair in a three-quarter view. Show smaller reference-matched views of the other two color variants beside it.",
+      "background": "Plain light neutral studio background.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止裁切主款鞋身",
+        "禁止凭空重绘缺少对应参考图的配色",
+        "禁止加入鞋面材质声明"
+      ]
+    },
+    {
+      "shotId": "02",
+      "type": "detail",
+      "goalZh": "用局部特写展示橡胶鞋底及注塑工艺。",
+      "ruHeadline": "Литая резиновая подошва",
+      "ruSubline": "",
+      "visualDirection": "Use a tight reference-matched crop of the outsole edge and visible surface texture. Keep the sole in focus.",
+      "background": "Plain neutral studio background.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止添加参考图中不存在的底纹",
+        "禁止加入防滑测试或性能示意"
+      ]
+    },
+    {
+      "shotId": "03",
+      "type": "selling_point",
+      "goalZh": "可视化棉质内里和纺织品鞋垫，明确标示各自位置。",
+      "ruHeadline": "Хлопковая подкладка",
+      "ruSubline": "Текстильная стелька",
+      "visualDirection": "Frame the shoe opening from above. Use separate callouts for the visible lining and the visible insole, following the reference image.",
+      "background": "Plain light neutral background.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止将鞋垫画成可拆卸配件",
+        "禁止虚构内里或鞋垫纹理"
+      ]
+    },
+    {
+      "shotId": "04",
+      "type": "function",
+      "goalZh": "展示穿鞋时在鞋面前方系鞋带的实际操作。",
+      "ruHeadline": "Шнуровка спереди",
+      "ruSubline": "",
+      "visualDirection": "Show hands tying the front laces on a worn shoe. Crop tightly around the hands and lacing area and follow the reference lace routing.",
+      "background": "Plain neutral floor.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止添加参考图中不存在的扣件",
+        "禁止加入未经提供的系带功能"
+      ]
+    },
+    {
+      "shotId": "05",
+      "type": "size",
+      "goalZh": "提示本体尺寸待确认。",
+      "ruHeadline": "Размеры уточняются",
+      "ruSubline": "",
+      "visualDirection": "Show a single reference-matched shoe in a side view. Place the headline above the shoe as the sole on-image text.",
+      "background": "Plain light neutral background.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止标注具体尺寸、尺码或包装尺寸",
+        "禁止添加标尺、尺寸线或刻度",
+        "禁止添加副标题"
+      ]
+    },
+    {
+      "shotId": "06",
+      "type": "scene",
+      "goalZh": "展示男士夏季日常休闲穿着场景。",
+      "ruHeadline": "Для повседневной носки летом",
+      "ruSubline": "",
+      "visualDirection": "Use a wider on-foot view of the reference-matched pair during everyday summer wear. Frame the wearer's lower legs and both shoes in a natural standing pose.",
+      "background": "Neutral ground with a softly blurred background.",
+      "props": [],
+      "needReferenceImage": true,
+      "textOnImage": true,
+      "mustNotDo": [
+        "禁止加入春秋季文案",
+        "禁止加入运动专项场景或性能测试"
+      ]
+    }
+  ]
+}
