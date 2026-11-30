@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 俄语文案服务：LLM 生成 + 数据化模板兜底。
@@ -32,18 +33,25 @@ public class CopyService {
             if (r.ok && r.value != null && r.value.title != null) {
                 RussianCopy c = r.value;
                 if (c.bullets == null) c.bullets = new ArrayList<String>();
+
+                // 硬过滤：模型会把 1688 原名里的中文品牌（走走看）和货号（730皮革）抄进俄语，
+                // prompt 里的「不得出现中文」管不住，这里必须再扫一遍
+                List<String> dirty = RuTextGuard.sanitize(c, facts);
+                if (!dirty.isEmpty()) {
+                    logs.event(logs.begin(LogSteps.COPY, "copy.cjk-filtered")
+                            .status("WARN")
+                            .f("out.fields", String.join(",", dirty))
+                            .detail("文案含中文，已过滤：" + String.join("、", dirty)));
+                }
+                if (c.description == null || c.description.trim().isEmpty()) {
+                    c.description = template(facts).description;
+                }
+                fillBullets(c, facts);
+
                 // 尺寸缺失时强制纠正，避免模型自作主张写数值
                 c.ensureSizeLine(facts);
                 c.engine = r.engine;
                 c.elapsedMs = r.elapsedMs;
-                if (c.bullets.size() < 5) {
-                    // bullets 不足时补齐模板项，保证图上文案完整
-                    RussianCopy t = template(facts);
-                    for (String b : t.bullets) {
-                        if (c.bullets.size() >= 5) break;
-                        if (!c.bullets.contains(b)) c.bullets.add(b);
-                    }
-                }
                 return c;
             }
             RussianCopy t = template(facts);
@@ -62,6 +70,21 @@ public class CopyService {
 
     public RussianCopy template(ProductFacts f) {
         return template(f, null);
+    }
+
+    /** bullets 不足 5 条时用模板补齐，超过 5 条截断，保证图上文案条数固定 */
+    private void fillBullets(RussianCopy c, ProductFacts facts) {
+        if (c.bullets == null) c.bullets = new ArrayList<String>();
+        if (c.bullets.size() < 5) {
+            RussianCopy t = template(facts);
+            for (String b : t.bullets) {
+                if (c.bullets.size() >= 5) break;
+                if (!c.bullets.contains(b)) c.bullets.add(b);
+            }
+        }
+        if (c.bullets.size() > 5) {
+            c.bullets = new ArrayList<String>(c.bullets.subList(0, 5));
+        }
     }
 
     public RussianCopy template(ProductFacts f, UnderstandResult u) {
