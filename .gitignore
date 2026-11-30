@@ -17,3 +17,6 @@ logs/
 .idea/
 *.iml
 .vscode/
+
+# 参考素材截图（体积大，不入库）
+refs/
